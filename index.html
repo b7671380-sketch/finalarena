@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SalitArena</title>
+    <!-- Link to external CSS for styling -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Link to external JS for interactive behavior -->
+    <script src="script.js"></script> <!-- your JS file -->
+</head>
+<body>
+
+<!-- HEADER SECTION -->
+<header>
+
+<div class="header-container">
+
+    <!-- LOGO LEFT -->
+    <div class="logo-box">
+        <img src="LOGO.png" class="logo">
+        <h1 class="logo-title">SalitArena</h1>
+    </div>
+
+    <!-- NAVIGATION RIGHT -->
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="game.html">Play Game</a>
+        <a href="history.html">History</a>
+        <a href="about.html">About</a>
+        <a href="#" onclick="logout(); return false;">Logout</a>
+    </nav>
+
+</div>
+
+</header>
+<!-- Possibly closing a section that is missing opening tag -->
+</section>
+
+<!-- CAPSTONE TEXT -->
+
+<div class="capstone">
+ CAPSTONE RESEARCH • ST. CATHERINE'S COLLEGE, CEBU
+</div>
+
+
+
+
+
+
+<section class="hero-layout">
+
+    <!-- LEFT SIDE TEXT -->
+    <div class="hero-left">
+
+        <h1 class="main-title">
+            <span class="blue">Learn Filipino</span><br>
+            <span class="red">The Fun Way</span><br>
+            <span class="orange">Play. Compete. Win.</span>
+        </h1>
+
+        <p class="landing-text">
+        <strong>SalitArena</strong> transforms Filipino vocabulary learning into an exciting
+        competitive adventure. Challenge friends, earn rewards, and master
+        the language through gamified quizzes and real-time battles.
+        </p>
+
+        <div class="landing-buttons">
+            <a href="game.html" class="start-btn">Start Playing Free →</a>
+            <a href="about.html" class="learn-btn">Learn More</a>
+        </div>
+
+    </div>
+
+
+    <!-- RIGHT SIDE AVATAR BOX -->
+    <div class="avatar-box">
+
+        <h3>Choose Your Avatar</h3>
+
+        <div id="avatarSelect">
+            <img src="avatar1.png" onclick="setAvatar('avatar1.png')" class="avatar">
+            <img src="avatar2.png" onclick="setAvatar('avatar2.png')" class="avatar">
+            <img src="avatar3.png" onclick="setAvatar('avatar3.png')" class="avatar">
+        </div>
+
+        <h4>Or Upload Your Own</h4>
+
+        <input type="file" id="avatarUpload" accept="image/*" onchange="uploadAvatar(event)">
+
+        <p>Your Avatar:</p>
+
+        <img id="playerAvatar" width="90">
+
+    </div>
+
+</section>
+
+
+
+
+<!-- STATS SECTION -->
+<div class="stats">
+
+    <div class="statbox">
+        <h2>3</h2>
+        <p>GAME MODES</p>
+    </div>
+
+    <div class="statbox">
+        <h2>56%</h2>
+        <p>MORE ENGAGEMENT</p>
+    </div>
+
+    <div class="statbox">
+        <h2>3</h2>
+        <p>DIFFICULTY LEVELS</p>
+    </div>
+
+</div>
+
+
+
+
+</section>
+
+<!-- SALITARENA DESCRIPTION SECTION -->
+<section class="about-salitarena">
+
+<h2 class="about-title">
+Learning Filipino Has Never Been <span class="fun-text">This Fun</span>
+</h2>
+
+<p>
+<strong class="highlight">SalitArena</strong> is a gamified learning platform designed to transform the way people learn Filipino vocabulary. 
+Instead of relying on traditional memorization methods that feel repetitive and unmotivating, SalitArena creates an exciting and competitive 
+environment through interactive quizzes, engaging challenges, and rewarding gameplay.
+</p>
+
+<p>
+By combining <strong class="highlight">education with entertainment</strong>, the platform features translation challenges, 
+<strong class="highlight">word-to-meaning matching</strong>, and timed battles that test a player's speed, accuracy, and recall. 
+Users choose between <strong class="highlight">Easy, Medium, and Hard</strong> difficulty settings — allowing beginners and advanced 
+learners to grow at their own pace.
+</p>
+
+</section>
+
+
+
+<!-- HERO IMAGE -->
+<img src="2nd IMAGE.png" class="heroimg">
+
+<!-- LANGUAGE QUEST FEATURE SECTION -->
+<section class="feature">
+    <img src="1st IMAGE.png" class="featureimg">
+</section>
+
+<!-- WELCOME SECTION -->
+<section class="welcome">
+    <img src="3rd IMAGE.png" class="welcomeimg">
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>Learn • Play • Earn</p>
+</footer>
+
+<!-- INLINE SCRIPT FOR LOGIN AND USERNAME DISPLAY -->
+<script>
+    // Function to check if user is logged in
+    checkLogin(); // Defined in script.js
+
+    // Retrieve logged-in username from localStorage
+    const loggedUser = localStorage.getItem("loggedInUser");
+
+    // If a user is logged in, display their username
+    if(loggedUser){
+        // Make sure an element with id 'usernameDisplay' exists in HTML
+        document.getElementById("usernameDisplay").innerText = loggedUser;
+    }
+</script>
+<!-- Firebase libraries -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+<!-- Firebase config -->
+<script src="firebase.js"></script>
+
+<!-- Your game script -->
+<script src="script.js"></script>
+
+</body>
+</html>

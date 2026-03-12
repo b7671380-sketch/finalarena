@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SalitArena Game</title>
+  <link rel="stylesheet" href="style.css">
+  
+</head>
+<body>
+
+<header>
+  <div class="header-container">
+    <div class="logo-box">
+      <img src="LOGO.png" class="logo">
+      <h1 class="logo-title">SalitArena</h1>
+    </div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="game.html">Play Game</a>
+      <a href="history.html">History</a>
+      <a href="about.html">About</a>
+      <a href="login.html" onclick="logout()">Logout</a>
+    </nav>
+  </div>
+</header>
+
+<!-- GAME TYPE -->
+<h2>Choose Game Type</h2>
+<div class="gametype-container">
+  <button id="btnFilEng" onclick="selectGameType('filEng')">Filipino → English</button>
+  <button id="btnEngFil" onclick="selectGameType('engFil')">English → Filipino</button>
+  <button id="btnMeaning" onclick="selectGameType('meaning')">Word Meaning</button>
+</div>
+
+<!-- DIFFICULTY -->
+<h2>Choose Difficulty</h2>
+<div class="difficulty-container">
+  <button id="btnEasy" class="difficulty" onclick="selectDifficulty('Easy')">🌱 Easy (Madali)</button>
+  <button id="btnMedium" class="difficulty" onclick="selectDifficulty('Medium')">🔥 Medium (Katamtaman)</button>
+  <button id="btnHard" class="difficulty" onclick="selectDifficulty('Hard')">💀 Hard (Mahirap)</button>
+</div>
+
+<!-- GAME CONTROLS -->
+<div class="game-controls">
+  <button onclick="startGame()">Start Game</button>
+  <button id="pauseBtn" onclick="pauseGame()">Pause</button>
+<button onclick="useHint()">💡 Hint (<span id="hintCount">3</span>)</button>
+</div>
+
+<!-- GAME AREA -->
+<section class="gamebox" id="gameSection" style="display:none;">
+  <div class="quiz-container">
+
+    <div class="quiz-header">
+      <p>Question <span id="qnum">1</span></p>
+      <p class="timer">⏱ <span id="timer">20</span> seconds</p>
+    </div>
+
+    <div class="question-card">
+      <p class="translate" id="translateText">Translate</p>
+      <h1 id="questionWord">ARAW</h1>
+      <p class="subtext">Choose the correct answer</p>
+    </div>
+
+    <div id="choices" class="choices-grid"></div>
+    <p id="result"></p>
+
+  </div>
+
+  <!-- PLAYER STATS -->
+  <p>Points: <span id="score">0</span></p>
+  <p>Combo: <span id="comboDisplay">0</span></p>
+
+  <div id="effect"></div>
+  <div id="fireworks"></div>
+  <div id="comboAura"></div>
+
+  <p id="hintText"></p>
+
+</section>
+
+<script src="script.js"></script>
+
+<script>
+  checkLogin();
+
+  // ===== Highlight selection for Game Type =====
+  function selectGameType(type){
+    setGameType(type);
+    document.getElementById("btnFilEng").classList.remove("selected");
+    document.getElementById("btnEngFil").classList.remove("selected");
+    document.getElementById("btnMeaning").classList.remove("selected");
+
+    if(type==="filEng") document.getElementById("btnFilEng").classList.add("selected");
+    if(type==="engFil") document.getElementById("btnEngFil").classList.add("selected");
+    if(type==="meaning") document.getElementById("btnMeaning").classList.add("selected");
+  }
+
+  // ===== Highlight selection for Difficulty =====
+  function selectDifficulty(level){
+    setDifficulty(level);
+    document.getElementById("btnEasy").classList.remove("selected");
+    document.getElementById("btnMedium").classList.remove("selected");
+    document.getElementById("btnHard").classList.remove("selected");
+
+    if(level==="Easy") document.getElementById("btnEasy").classList.add("selected");
+    if(level==="Medium") document.getElementById("btnMedium").classList.add("selected");
+    if(level==="Hard") document.getElementById("btnHard").classList.add("selected");
+  }
+
+  // ===== Load previously selected options on page load =====
+  window.addEventListener("DOMContentLoaded", ()=>{
+    let savedType = localStorage.getItem("gameType");
+    let savedDiff = localStorage.getItem("difficulty");
+    if(savedType) selectGameType(savedType);
+    if(savedDiff) selectDifficulty(savedDiff);
+  });
+</script>
+
+<script src="firebase.js"></script>
+
+</body>
+</html>

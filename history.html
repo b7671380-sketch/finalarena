@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Game History</title>
+    <!-- Link to external CSS file for styling -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- HEADER SECTION -->
+<header>
+  <div class="header-container">
+
+    <!-- LOGO LEFT -->
+    <div class="logo-box">
+        <img src="LOGO.png" class="logo">
+        <h1 class="logo-title">SalitArena</h1>
+    </div>
+
+    <!-- Navigation menu -->
+    <nav>
+        <a href="index.html">Home</a> <!-- Link to homepage -->
+        <a href="game.html">Play Game</a> <!-- Link to play game page -->
+        <a href="history.html">History</a> <!-- Link to history page -->
+        <a href="about.html">About</a> <!-- Link to about page -->
+        <!-- Logout link calls logout function -->
+        <a href="login.html" onclick="logout()">Logout</a>
+    </nav>
+</header>
+
+
+<!-- Button to go back to play game page -->
+    <a href="game.html">
+        <button>Play Again</button>
+    </a>
+
+    <!-- Button to clear game history -->
+    <button onclick="clearHistory()">Clear History</button>
+
+
+<!-- GAME HISTORY SECTION -->
+<section class="history">
+
+
+
+    <h2>Game History</h2>
+
+    <!-- Table to display past game history -->
+    <table id="historyTable">
+
+        <!-- Table headers -->
+        <tr>
+            <th>Date</th>     <!-- Date of the game -->
+            <th>Time</th>     <!-- Time when the game was played -->
+            <th>Level</th>    <!-- Difficulty level -->
+            <th>Score</th>    <!-- Player's score -->
+            <th>Correct</th>  <!-- Number of correct answers -->
+            <th>Wrong</th>    <!-- Number of wrong answers -->
+        </tr>
+
+        <!-- Game history rows will be dynamically added via JS -->
+
+    </table>
+
+  <h2>Player Statistics</h2>
+<div class="charts-container">
+    <div class="chart-box">
+        <h3>Correct vs Wrong</h3>
+        <canvas id="pieChart" width="400" height="400"></canvas>
+    </div>
+    <div class="chart-box">
+        <h3>XP / Level Progression</h3>
+        <canvas id="xpChart" width="400" height="400"></canvas>
+    </div>
+</div>
+
+    
+</section>
+
+  
+
+<!-- SCRIPT SECTION -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    // Prevent users from accessing this page without logging in
+    checkLogin(); // Function defined in script.js
+
+    // Load the current question if the element 'question' exists
+    if (document.getElementById("question")) loadQuestion();
+
+    // Load game history if the history table exists
+    if (document.getElementById("historyTable")) loadHistory();
+</script>
+
+<!-- Link to external JS file containing game logic -->
+
+
+
+<!-- Firebase libraries  -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+<!-- Firebase config -->
+<script src="firebase.js"></script>
+
+<!-- Then your game script -->
+<script src="script.js"></script>
+
+
+
+
+
+<script>
+checkLogin();
+if (document.getElementById("historyTable")) {
+    loadHistory();
+}
+
+// ===== PIE CHART =====
+function loadScoreChart(){
+    let history = JSON.parse(localStorage.getItem("salitarenaHistory")) || [];
+    if(history.length === 0) return;
+
+    let totalCorrect = history.reduce((sum, h) => sum + h.correct, 0);
+    let totalWrong = history.reduce((sum, h) => sum + h.wrong, 0);
+
+    let ctx = document.getElementById('pieChart').getContext('2d');
+
+    new Chart(ctx, {
+        type: 'pie',
+        data: {
+            labels: ['Correct', 'Wrong'],
+            datasets: [{
+                label: 'Player Performance',
+                data: [totalCorrect, totalWrong],
+                backgroundColor: [
+                    '#4CAF50', // Green for correct
+                    '#FF4C4C'  // Red for wrong
+                ],
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                },
+                tooltip: {
+                    callbacks: {
+                        label: function(context) {
+                            let value = context.raw;
+                            let total = totalCorrect + totalWrong;
+                            let percentage = ((value / total) * 100).toFixed(1);
+                            return context.label + ': ' + value + ' (' + percentage + '%)';
+                        }
+                    }
+                }
+            }
+        }
+    });
+}
+
+loadScoreChart();
+</script>
+
+<script>
+// ===== XP / LEVEL BAR CHART =====
+function loadXPChart() {
+    let history = JSON.parse(localStorage.getItem("salitarenaHistory")) || [];
+    if(history.length === 0) return;
+
+    // Labels = Game 1, Game 2, etc.
+    let labels = history.map((h, i) => `Game ${i + 1}`);
+    let xpData = history.map(h => h.score); // Using score as XP proxy
+    let levelData = history.map(h => h.level);
+
+    let ctx = document.getElementById('xpChart').getContext('2d');
+
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: labels,
+            datasets: [
+                {
+                    label: 'Score (XP)',
+                    data: xpData,
+                    backgroundColor: '#4EA8FF'
+                },
+                {
+                    label: 'Level',
+                    data: levelData,
+                    backgroundColor: '#FF8C42'
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    title: {
+                        display: true,
+                        text: 'Value'
+                    }
+                }
+            },
+            plugins: {
+                legend: {
+                    position: 'bottom'
+                }
+            }
+        }
+    });
+}
+
+loadXPChart();
+</script>
+
+
+<script>
+// ===== PIE CHART: Correct vs Wrong =====
+function loadPieChart(){
+    let history = JSON.parse(localStorage.getItem("salitarenaHistory")) || [];
+    if(history.length === 0) return;
+
+    let totalCorrect = history.reduce((sum,h)=>sum+h.correct,0);
+    let totalWrong = history.reduce((sum,h)=>sum+h.wrong,0);
+
+    let ctx = document.getElementById('pieChart').getContext('2d');
+
+    new Chart(ctx, {
+        type: 'pie',
+        data: {
+            labels: ['Correct', 'Wrong'],
+            datasets: [{
+                data: [totalCorrect, totalWrong],
+                backgroundColor: ['#4EA8FF','#FF4C4C'],
+                borderColor: ['#fff','#fff'],
+                borderWidth: 2
+            }]
+        },
+        options: {
+            responsive:true,
+            plugins:{
+                legend:{
+                    position:'bottom'
+                }
+            }
+        }
+    });
+}
+
+loadPieChart();
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+checkLogin();
+loadHistory();
+</script>
+
+
+
+
+</body>
+</html> 

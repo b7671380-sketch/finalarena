@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>SalitArena Leaderboard</title>
+    <!-- Link to external CSS for styling -->
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<!-- HEADER SECTION -->
+<header>
+
+    <h1>SalitArena</h1>
+
+    <!-- Navigation menu -->
+   <header>
+    <h1>SalitArena</h1>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="game.html">Play Game</a>
+        <a href="history.html">History</a>
+        <a href="leaderboard.html">Leaderboard</a> <!-- This should appear -->
+        <a href="about.html">About</a>
+        <a href="login.html" onclick="logout()">Logout</a>
+    </nav>
+</header>
+
+</header>
+
+<!-- LEADERBOARD SECTION -->
+<section class="leaderboard">
+
+    <h2 class="leader-title">🏆 Top 10 Players</h2>
+
+    <!-- Table to display top players -->
+    <table id="leaderboardTable">
+        <tr>
+            <th>Rank</th>
+            <th>Player</th>
+            <th>Avatar</th>
+            <th>Score</th>
+            <th>Chat</th>
+        </tr>
+        <!-- Rows will be dynamically added via JS -->
+    </table>
+
+</section>
+
+<!-- SCRIPT SECTION -->
+<!-- Link to external JS file containing functions like logout, loadLeaderboard, etc. -->
+<script src="script.js"></script>
+
+<script>
+    // Load leaderboard data dynamically from storage or backend
+    loadLeaderboard(); // Function defined in script.js
+</script>
+
+</body>
+</html>
